@@ -276,7 +276,7 @@ const icons={
  user:'<circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>'
 }
 function icon(n,s=18){return '<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'}
-const key='sf.sale.helpdesk.v1', api=false
+const key='sf.sale.helpdesk.v2', api=false
 let memory={}
 function local(k,v){try{if(v!==undefined)localStorage.setItem(key+k,v);return localStorage.getItem(key+k)}catch{if(v!==undefined)memory[k]=v;return memory[k]}}
 let hi=local('hi')==='1', db, active=local('ticket')||'', selected='', filter='all', category='all', search='', detail=false, busy=false, timer, notice='', admin=false
@@ -300,11 +300,37 @@ function answer(x,kind){
  return hn?['आपका डेमो बैच अब '+b+' है। नीचे बैच जाँचें और हमें बताएं कि सब ठीक है या नहीं।',b+' का डेमो एक्सेस बहाल कर दिया गया है। नीचे जाँचें और पुष्टि करें।','डेमो लॉगिन चालू है। डेमो एक्सेस में स्थिति जाँचें और पुष्टि करें।'][x.kind]:['We switched your demo batch to '+b+'. Please confirm that you see the right batch under Demo access.','We restored demo access to '+b+'. Please check the batch below and confirm.','Demo login is enabled again. Please check the login status under Demo access.'][x.kind]
 }
 function seed(){
- const tickets=[[1,0,4],[0,0,12],[2,1,26],[0,1,108],[1,2,42],[0,0,132],[0,3,95],[2,3,138],[0,3,182],[1,3,211],[0,3,235]].map(([kind,status,m],i)=>{
- const created=Date.now()-m*60000, x={id:'SF-'+(2048-i),order:'DEMO-'+(530482+i),kind,status,created,hi:i%3===1,from:kind===0?batchNames[(i+1)%4]:'',to:kind!==2?batchNames[i%4]:'',note:['My payment went through but the batch is missing.','मुझे 11वीं कॉमर्स चाहिए था।','I can’t log in after the sale.','I chose the wrong class. Can you switch it?','मेरे कोर्स में बैच नहीं दिख रहा।','I needed Commerce instead of Science.'][i]||'',messages:[],owner:status?'Support':'',changed:created,version:0}
- if(status){x.changed=created+60000*(status===3?(i===8?127:54):10);x.messages.push({by:'staff',body:answer(x,status===3?'done':status===2?'ask':'review'),at:x.changed})}
- if(status===3){x.resolved=x.changed;x.access=true}
- return x
+ // Fictional walkthrough, including one overdue switch and one student follow-up.
+ // Each row records issue, status, age (minutes), time to fix, confirmation, original and requested batch.
+ const rows=[
+  [1,0,4,0,false,'','11 Science','My payment went through but the batch is missing.'],
+  [2,0,12,0,false,'','','कोर्स खरीदने के बाद लॉगिन नहीं हो रहा।'],
+  [2,1,26,0,false,'','','I can’t log in after the sale.'],
+  [1,2,42,0,false,'','12 Commerce','I can’t find the batch in My Courses.'],
+  [0,1,132,0,false,'12 Commerce','12 Science','मैंने गलती से कॉमर्स खरीदा है। मुझे 12वीं विज्ञान चाहिए।'],
+  [0,3,140,34,true,'12 Commerce','12 Science'],
+  [2,3,146,28,true],
+  [0,3,155,59,true,'11 Science','11 Commerce'],
+  [0,3,163,45,true,'12 Science','12 Commerce'],
+  [1,3,174,73,false,'','11 Commerce'],
+  [0,3,187,41,true,'12 Commerce','12 Science'],
+  [0,3,201,92,true,'11 Science','12 Science'],
+  [0,3,214,67,true,'11 Commerce','11 Science'],
+  [1,3,222,55,true,'','12 Science'],
+  [0,3,237,38,true,'12 Science','12 Commerce'],
+  [0,3,248,77,false,'12 Science','11 Science'],
+  [0,3,263,25,true,'12 Commerce','12 Science']
+ ]
+ const tickets=rows.map(([kind,status,m,elapsed,confirmed,from='',to='',note=''],i)=>{
+  const created=Date.now()-m*60000
+  const x={id:'SF-'+(2048-i),order:'DEMO-'+(530482+i),kind,status,created,hi:i%3===1,from,to,note,confirmed,messages:[],owner:status?'Support':'',changed:created,version:0}
+  if(i===4)x.messages.push({by:'student',at:created+7*60000,body:'बैच बदलने में कितना समय लगेगा?',requested:false})
+  if(status){
+   x.changed=created+60000*(status===3?elapsed:10)
+   x.messages.push({by:'staff',body:answer(x,status===3?'done':status===2?'ask':'review'),at:x.changed})
+  }
+  if(status===3){x.resolved=x.changed;x.access=true}
+  return x
  })
  return {rev:0,epoch:uid(),tickets}
 }
@@ -464,7 +490,7 @@ function stats(){
  const mismatch=batchIssues.filter(x=>x.from.split(' ')[0]!==x.to.split(' ')[0]).length
  const stream=batchIssues.filter(x=>x.from.split(' ')[1]!==x.to.split(' ')[1]).length
  const metric=(name,n,d,explain)=>`<div class="metric"><div class="row"><b>${name}</b><strong>${d?Math.round(n/d*100)+'%':'—'}</strong></div><progress max="${d||1}" value="${n}"></progress><p>${n} of ${d}. ${explain}</p></div>`
- showModal('Pilot metrics',`<p>Simulated tickets only. Targets come from the proposal.</p>`+
+ showModal('Pilot metrics',`<p>Illustrative demo only. These figures use fictional tickets and your test actions. The targets are proposed for a pilot.</p>`+
  metric('Batch switches within 2 hours',onTime,due.length,'Includes resolved and overdue wrong-batch tickets. Target ≥90%.')+
  metric('Student follow-ups',follow,a.length,'Tickets with an extra message outside the waiting-on-student stage. Proxy for repeat contact. Target under 10%.')+
  metric('Fix confirmed by student',confirmed,a.filter(x=>x.resolved).length,'Share of resolved tickets students have marked as working.')+
@@ -537,7 +563,7 @@ document.addEventListener('click',async e=>{
  case 'issue':draft.kind=+i;render();$('.choice[aria-pressed=true]').focus({preventScroll:true});break
  case 'newid':draft.order=fresh().order;$('#request [name=order]').value=draft.order;break
  case 'sample':
-  draft={...fresh(),kind:draft.kind,from:'12 Commerce',to:'11 Science',note:[t('I bought Class 12 Commerce by mistake. Please switch me to Class 11 Science.','मैंने गलती से 12वीं कॉमर्स खरीदा है। कृपया मुझे 11वीं विज्ञान में बदल दें।'),t('I paid ₹99 but my batch is missing.','₹99 का भुगतान हो गया लेकिन बैच नहीं दिख रहा।'),t('I can’t sign in after buying my batch.','बैच खरीदने के बाद लॉगिन नहीं हो रहा।')][draft.kind]};render();$('.sendrow').scrollIntoView({block:'nearest'});break
+  draft={...fresh(),kind:draft.kind,from:'12 Commerce',to:draft.kind===0?'12 Science':'11 Science',note:[t('I bought Class 12 Commerce by mistake. Please switch me to Class 12 Science.','मैंने गलती से 12वीं कॉमर्स खरीदा है। कृपया मेरा बैच 12वीं विज्ञान में बदल दें।'),t('I paid ₹99 but my batch is missing.','₹99 का भुगतान हो गया लेकिन बैच नहीं दिख रहा।'),t('I can’t sign in after buying my batch.','बैच खरीदने के बाद लॉगिन नहीं हो रहा।')][draft.kind]};render();$('.sendrow').scrollIntoView({block:'nearest'});break
  case 'home':track('');break
  case 'preview':selected=active;reply=search='';filter=category='all';location.hash='admin';break
  case 'recent':track(local('last'));break
