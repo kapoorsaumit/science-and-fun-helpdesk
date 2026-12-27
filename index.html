@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Try both sides of a ₹99 sale support request. An independent demo with sample tickets stored in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Student Help Desk • Science &amp; Fun • ₹99 sale demo</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#171c25;--dim:#596271;--line:#dfe3e9;--yellow:#ffda36;--bg:#f6f7f9;font-family:"Segoe UI Variable Text","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
+body,h1,h2,h3,p{margin:0}
+body{min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+button,a,select{cursor:pointer}
+button,a{background:none;border:0;text-decoration:none;color:inherit;padding:0;display:inline-flex;gap:9px;align-items:center;justify-content:center;font-weight:600;transition:background .15s,border .15s}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #5053db;outline-offset:3px}
+svg{flex:none}
+header{background:#fff;border-bottom:1px solid var(--line)}
+.bar,main,footer{width:min(1080px,92%);margin:auto}
+.bar{height:78px;display:grid;align-items:center;grid-template-columns:1fr auto 1fr}
+.brand,nav,#tools,.row,.sendrow,.sendrow span,.plain,h2,.sale,.metadata,.access,.summary,.actions,.filters,.batches{display:flex;align-items:center}
+.brand{gap:10px;font-size:22px;letter-spacing:-.95px;font-weight:800}
+nav{padding:4px;background:#f0f2f5;border-radius:13px;font-size:14px}
+nav a{height:36px;padding:0 21px;color:var(--dim);border-radius:9px}
+nav a:hover{color:var(--ink)}
+nav a[aria-current]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #10182720}
+#tools{justify-content:end;gap:16px}
+.demo{font-size:12px;color:#735500;font-weight:700;background:#fff5c7;padding:4px 10px;border-radius:6px}
+.plain{padding:6px;font-size:14px;border-radius:7px}
+.plain:hover,.sample:hover,.recent:hover{background:#f1f2f5}
+.lang{gap:7px}
+main{padding-top:30px}
+.hero{background-color:var(--yellow);position:relative;isolation:isolate;overflow:hidden;border-radius:22px;padding:32px 40px 36px}
+.hero:before{content:'';position:absolute;inset:0;background-image:linear-gradient(#70560018 1px,transparent 1px),linear-gradient(90deg,#70560018 1px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(100deg,transparent 28%,black 72%);z-index:-1}
+.flight{position:absolute;right:1%;height:100%;top:0;z-index:-1}
+.sale{display:inline-flex;gap:8px;border:1px solid #191d2544;background:#fff7c85c;border-radius:20px;padding:5px 12px;font-size:13px;font-weight:650}
+h1,h2,h3{font-family:"Segoe UI Variable Display","Segoe UI",Arial,sans-serif}
+h1{font-size:clamp(34px,4.5vw,53px);letter-spacing:-2.3px;line-height:1.14;font-weight:800;margin:11px 0 8px}
+.hero p{font-size:17px;font-weight:500}
+.columns{display:grid;grid-template-columns:minmax(0,2fr) minmax(286px,1fr);gap:24px;align-items:start;margin-top:24px}
+.paper,dialog{background:white;border-radius:19px;padding:28px;border:1px solid var(--line);box-shadow:0 2px 4px #18203403}
+.row,.sendrow{justify-content:space-between;gap:10px}
+h2{font-size:23px;letter-spacing:-.7px;line-height:1.22;gap:11px}
+h3{font-size:16px;letter-spacing:-.3px}
+.sample{gap:6px;font-size:13px;padding:7px 10px;border:1px dashed #c2c8d1;border-radius:8px}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:21px 0 23px}
+.choice{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:11px;position:relative;border-radius:13px;padding:15px;border:1.5px solid #d8dee6;text-align:left;letter-spacing:-.1px}
+.ico{border-radius:11px;display:inline-grid;place-items:center;width:42px;height:42px;flex:none}
+.c0{background:#ffdb52}.c1{background:#e2dbff;color:#50389d}.c2{background:#c9f2e6;color:#125c53}
+.radio{border:1.5px solid #c4cbd5;border-radius:50%;width:17px;height:17px;position:absolute;top:15px;right:15px;background:#fff}
+.choice:hover{border-color:#888}
+.choice[aria-pressed=true]{background:#fffae5;border-color:#e7b500;box-shadow:inset 0 0 0 1px #e7b500}
+.choice[aria-pressed=true] .radio{border:5px solid var(--ink);background:var(--yellow)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{display:block;font-size:14px;font-weight:600;min-width:0}
+input,textarea,select{width:100%;display:block;background:white;border:1px solid #d5dae1;border-radius:10px;padding:0 13px;font-size:15px;height:45px;font-weight:400;min-width:0}
+select{appearance:none;padding-right:32px;background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23212632' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 11px center}
+textarea{height:auto;resize:vertical;padding:11px 13px;line-height:1.43}
+input::placeholder,textarea::placeholder{color:#757e8e;opacity:1}
+label select,label textarea,.field{margin-top:7px}
+.ref{margin:18px 0}
+.field{display:block;position:relative}
+.field input{background:#f7f8fa;padding-right:48px;font-size:14px;letter-spacing:.3px}
+.field button{position:absolute;right:3px;top:3px;width:39px;height:39px;color:var(--dim)}
+.subtle,.muted,small,.desc,.simulation,.metadata,.empty{color:var(--dim);font-weight:400;font-size:14px}
+.sendrow{margin-top:22px}
+.sendrow span{gap:7px;color:var(--dim);font-size:14px}
+.primary,.dark,.outline,.confirm{border-radius:10px;min-height:45px;padding:10px 21px;font-weight:650}
+.primary{background:var(--yellow)}
+.primary:hover{background:#f6c900}
+.dark{background:var(--ink);color:white}
+.dark:hover{background:#353d49}
+.outline{background:white;border:1px solid #cfd5dc;font-size:14px}
+.outline:hover{background:#f6f7f8;border-color:#adb4bf}
+.tracker h2{font-size:21px}
+p{line-height:1.5}
+.tracker p,.privacy p,dialog p{font-size:15px;color:var(--dim);margin:12px 0 18px}
+.tracker .dark,.recent{width:100%;margin-top:12px}
+.recent{padding:10px;border-radius:8px}
+.privacy{display:flex;align-items:flex-start;gap:12px;margin:25px 15px}
+.privacy p{margin-top:6px;font-size:14px;line-height:1.55}
+footer{text-align:center;font-size:13px;color:#616976;padding:28px 0 30px}
+.back{margin:0 0 -4px}
+.number{letter-spacing:0;font-size:26px;gap:4px}
+.muted{margin-top:8px}
+.notice,.access,.confirm{padding:13px 15px;background:#e4f7ed;border-radius:11px;color:#0c6246;margin-top:14px;font-size:14px}
+.confirm{margin:0 0 21px;border:1px solid #83bfa8;width:100%}
+.confirm:hover{background:#cef2de}
+.summary{gap:13px}
+.summary b{font-size:18px}
+small{display:block;font-size:13px}
+.summary small{margin-top:3px}
+.batches{flex-wrap:wrap;justify-content:space-between;gap:10px;padding:15px;background:#f6f7fa;border-radius:10px;margin-top:14px}
+.batches small{margin-bottom:4px}
+.access{gap:8px}
+.access b{display:block}
+aside .batches{align-items:start;flex-direction:column}
+aside .batches svg{transform:rotate(90deg)}
+aside .muted{margin-top:16px}
+.thread{padding:18px 0;display:flex;flex-direction:column;gap:11px}
+.message{border-radius:3px 13px 13px 13px;background:#f3f5f8;max-width:92%;padding:12px 15px;align-self:start}
+.message.staff{background:#fff5c5;align-self:end;border-radius:13px 3px 13px 13px}
+.message small{margin-bottom:4px;font-size:12px}
+.message p{overflow-wrap:anywhere;white-space:pre-line}
+#studentReply{border-top:1px solid var(--line);padding-top:18px}
+#studentReply button,#finish button{margin-top:14px}
+
+.adminhead{margin:3px 0 24px}
+.adminhead h1{font-size:37px;letter-spacing:-1.3px;margin:0 0 5px}
+.adminhead p{color:var(--dim);font-size:14px}
+.adminhead p span{padding:0 4px}
+.work{padding:0;overflow:hidden}
+.tabs{display:flex;gap:25px;padding:0 24px;border-bottom:1px solid var(--line);overflow:auto}
+.tabs button{position:relative;white-space:nowrap;min-height:59px;font-size:14px;color:var(--dim)}
+.tabs button[aria-pressed=true]{color:var(--ink)}
+.tabs button[aria-pressed=true]:after{content:"";background:var(--yellow);height:4px;position:absolute;bottom:0;left:0;right:0}
+.tabs span{background:#f0f2f5;padding:2px 7px;border-radius:6px;font-size:13px}
+.tabs [aria-pressed=true] span{background:var(--yellow)}
+.panels{display:grid;grid-template-columns:37% 63%}
+.left{border-right:1px solid var(--line);display:flex;flex-direction:column;min-width:0}
+.filters{gap:8px;padding:16px 16px;border-bottom:1px solid var(--line)}
+.search{position:relative;min-width:0;flex:auto}
+.search svg{position:absolute;left:10px;top:11px;color:var(--dim)}
+.search input{padding-left:33px}
+.filters input,.filters select,#answer select{font-size:14px;height:40px}
+.filters select,#answer select{width:auto;max-width:49%;padding-left:10px}
+.list{flex:1 1 0;height:0;overflow:auto;min-height:540px}
+.item{width:100%;display:block;text-align:left;border-bottom:1px solid var(--line);padding:16px 20px}
+.item:hover{background:#f8f9fb}
+.item[aria-pressed=true]{background:#fffae7;box-shadow:inset 4px 0 #f6c900}
+.item:focus-visible{outline-offset:-4px}
+.item b{display:block;margin:7px 0 3px;font-size:16px}
+.desc{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;margin-bottom:11px}
+.late{color:#b0361a;font-weight:650}
+.status{display:inline-flex;white-space:nowrap;align-items:center;gap:6px;font-size:12px;letter-spacing:0;font-weight:650;padding:5px 9px;border-radius:8px}
+.status:before{content:"";width:6px;height:6px;background:currentColor;border-radius:50%}
+.s0{background:#e4edff;color:#2252b2}
+.s1{background:#eee8fe;color:#5d3ca5}
+.s2{background:#ffeedc;color:#93480f}
+.s3{background:#d7f5e8;color:#175e48}
+#panel{padding:24px 28px;min-width:0}
+.take{min-height:35px;padding:7px 12px;font-size:13px}
+.metadata{margin:6px 0 18px;font-size:13px;gap:6px}
+#panel .summary{padding-top:18px;border-top:1px solid var(--line)}
+#panel .batches{justify-content:start;gap:24px}
+#panel .thread{max-height:330px;overflow:auto}
+#answer{border-top:1px solid var(--line);padding-top:14px}
+#answer textarea{margin:10px 0}
+#answer .dark{font-size:14px;min-height:40px;padding:9px 15px}
+.resolve{margin-top:20px;width:100%}
+.simulation{display:block;text-align:center;margin-top:9px;font-size:12px}
+.empty{padding:40px 20px;text-align:center}
+.mobile{display:none}
+dialog{width:min(460px,93%);max-height:92vh;color:inherit}
+dialog::backdrop{background:#10162270}
+dialog p{font-size:14px}
+#finish{margin-top:20px}
+#finish button{width:100%}
+.metric,.count{border-top:1px solid var(--line);padding-top:12px}
+.count{margin-top:12px}
+.metric p{margin-top:3px;font-size:13px}
+progress{width:100%;accent-color:#13846d;height:10px}
+#toast{z-index:99;background:#171c25;color:#fff;padding:13px 19px;border-radius:12px;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);max-width:90vw;width:max-content;box-shadow:0 4px 20px #171c2533}
+:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{letter-spacing:0}
+@media(max-width:1000px){
+ .columns{gap:17px}.paper:not(.work){padding:21px}.choice{padding:12px}.flight{width:45%}
+ .panels{grid-template-columns:39% 61%}.filters{padding:12px 8px}.filters select{max-width:40%}.tabs{gap:18px}
+}
+@media(max-width:800px){
+ .bar{height:auto;padding:12px 0;grid-template-columns:auto auto;row-gap:12px}
+ nav{grid-area:2/1/3/3}nav a{flex:1}
+ .brand{font-size:20px}.brand svg{width:34px;height:34px}
+ #tools{gap:8px}main{padding-top:16px}
+ .hero{padding:24px}.hero p{max-width:60%;font-size:15px}
+ .columns{grid-template-columns:1fr;margin-top:16px}
+ .student{max-width:650px}.privacy{margin-bottom:0}
+ .panels{display:block}.left{border:0}.list{min-height:0;height:auto;flex:auto}
+ .work:not(.detail) #panel,.detail .left,.detail .tabs{display:none}
+ .mobile{display:flex;margin-bottom:15px}.filters{padding:12px}
+ .tabs{padding:0 15px}.adminhead{align-items:flex-start;gap:4px;flex-wrap:wrap;margin:5px 0 16px}.adminhead h1{font-size:29px}
+ .adminhead .outline{font-size:13px;padding:8px 12px;min-height:36px;margin-top:6px}
+}
+@media(max-width:570px){
+ .hero{padding:18px 17px 20px;border-radius:16px}
+ .flight{width:41%;top:-24%;right:-2%}
+ .hero p{max-width:none;font-size:14px}
+ h1{font-size:clamp(26px,7.6vw,35px);letter-spacing:-1.3px;margin:16px 0 5px}
+ .sale{padding:4px 8px;font-size:12px}
+ h2,.tracker h2{font-size:19px;gap:7px}
+ .paper:not(.work),#panel{padding:17px}
+ .choice{padding:10px 7px;font-size:13px;gap:8px;align-items:center;text-align:center}
+ .choice .radio{display:none}.choices{gap:6px;margin:15px 0}
+ .ico{width:35px;height:35px;border-radius:9px}.ico svg{width:20px}
+ .sample{padding:6px;font-size:12px;gap:4px}
+ .row{flex-wrap:wrap;gap:6px}.pair{grid-template-columns:1fr;gap:12px}.ref{margin:12px 0}
+ input,textarea,select{font-size:16px}.sendrow{margin-top:15px}.sendrow span{font-size:12px}
+ .primary,.dark{padding:10px 14px;font-size:14px}.take{padding:5px 7px}
+ .metadata{margin-top:9px}.batches,#panel .batches{gap:10px;font-size:13px}
+ .message{max-width:97%}.status{font-size:11px}
+ .bar,.student,.staff,footer{width:94%}
+ .brand{font-size:18px;gap:6px}.demo{font-size:11px;padding:3px 6px}
+ .brand svg{width:31px;height:31px}.lang{font-size:13px}
+ .sendrow,.actions{flex-wrap:wrap}
+ #answer .dark{padding:8px;font-size:13px}
+}
+@media(max-width:385px){.sendrow .primary{width:100%}.choice{font-size:12px}.sample svg,.lang svg{display:none}.hero p{font-size:13px}.hero{padding:15px}.brand{font-size:16px}.radio{display:none}}
+
+.tracklink{display:none}
+.lateLink{font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.lateLink:hover,.lateLink[aria-pressed=true]{color:#a73913}
+.lateLink[aria-pressed=true]:after{content:'×';font-weight:700}
+@media(max-width:800px){
+ .tracklink{display:inline-flex;font-size:13px;gap:6px;margin-top:12px;border-bottom:1px solid}
+ .student .columns:has(#studentReply) aside{grid-row:1}
+ .student .columns:has(#studentReply) aside .batches{flex-direction:row;align-items:center}
+ .student .columns:has(#studentReply) aside .batches svg{transform:none}
+ .student .columns:has(#studentReply) aside .muted{margin-top:8px}
+ .student .columns:has(#studentReply) aside .access{margin-top:10px}
+}
+@media(max-width:570px){.flight{top:-27%;width:38%}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg viewBox="0 0 46 46" width="42" height="42" aria-hidden="true"><rect width="46" height="46" rx="13" fill="#ffda36"/><g stroke="#15191e" stroke-width="2.25" fill="none" transform="translate(23 23) rotate(-15)"><ellipse rx="17" ry="6.6"/><ellipse rx="17" ry="6.6" transform="rotate(60)"/><ellipse rx="17" ry="6.6" transform="rotate(120)"/><circle r="2.2" fill="#15191e"/></g></svg>Science &amp; Fun</div>
+<nav id="nav" aria-label="Demo views"></nav>
+<div id="tools"></div>
+</div></header>
+<main></main>
+<footer></footer>
+<dialog id="modal"></dialog>
+<div role="status" id="toast" hidden></div>
+<template id="art"><svg viewBox="0 0 470 200" aria-hidden="true" class="flight" fill="none" stroke="#181c24" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+<path d="M-5 142 Q56 172 123 129 C196 78 117 61 118 103 S182 153 232 110" stroke-dasharray="7 9" stroke-width="2.6"/>
+<g transform="rotate(-8 289 90)">
+<path d="M194 78L383 32 294 162 264 115 239 137 237 99Z" fill="#191d25" stroke-width="5" transform="translate(4 7)"/>
+<path d="M194 78L383 32 294 162 264 115 239 137 237 99Z" fill="white"/>
+<path d="M237 99L383 32 263 113 239 137Z" fill="#b6a8ff"/>
+<path d="M239 137L257 107 383 32M257 107L294 162" fill="#8372e7"/>
+<path d="M296 142L359 62 294 155" stroke="none" fill="#d7d9f2"/>
+<path d="M212 78L240 71M270 114L280 126" stroke-width="2.4"/>
+</g>
+<path d="M321 165L358 120M341 156L355 138M192 55L221 46M176 47L200 40" stroke-width="2.7"/>
+<path d="M403 77Q402 99 383 102Q401 104 403 126Q407 105 424 103Q405 100 403 77Z" fill="white"/>
+<path d="M151 25Q150 40 137 43Q151 45 151 60Q155 44 166 43Q152 40 151 25Z" fill="#fff"/>
+<path d="M204 154V173M195 164H213M60 81L70 91M60 91L70 81M422 37L431 46M422 46L431 37"/>
+<circle cx="377" cy="158" r="5" fill="#ff805e"/><circle cx="100" cy="43" r="4" fill="#b6a8ff"/>
+</svg>
+</template>
+<script>'use strict'
+const $ = s=>document.querySelector(s)
+const esc = x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const icons={
+ student:'<path d="m2 9 10-5 10 5-10 5zM6 11v6q6 5 12 0v-6m4-2v7"/>',
+ admin:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ search:'<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+ ticket:'<path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v2m0 4v2m0 4v2"/>',
+ arrow:'<path d="M4 12h16m-6-6 6 6-6 6"/>',
+ back:'<path d="M20 12H4m6-6-6 6 6 6"/>',
+ check:'<path d="m5 12 5 5 10-10"/>',
+ switch:'<path d="M3 7h17l-4-4M21 17H4l4 4"/>',
+ book:'<path d="M6 3h13v18H6a2.5 2.5 0 0 1 0-5h13M4 18.5V5a2 2 0 0 1 2-2m4 0v8l3-2 3 2V3"/>',
+ lock:'<rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 14v3"/>',
+ globe:'<circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.5" ry="9.5"/><path d="M3 12h18"/>',
+ spark:'<path d="M10 4Q9 13 2 13q7 0 8 9 1-9 8-9-7 0-8-9m8-3v7m-3-3.5h6"/>',
+ close:'<path d="m5 5 14 14M19 5 5 19"/>',
+ shield:'<path d="M12 2 3 6c0 9 2 12 9 16 7-4 9-7 9-16zM8.5 12l2.5 2.5 5-5"/>',
+ clock:'<circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/>',
+ copy:'<rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 4V3H3v12h1"/>',
+ reset:'<path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/>',
+ send:'<path d="M3 3 22 12 3 21l2-9zM5 12h9"/>',
+ chart:'<path d="M4 20V9m8 11V3m8 17v-7"/>',
+ mail:'<rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/>',
+ user:'<circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/>'
+}
+function icon(n,s=18){return '<svg aria-hidden="true" width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+icons[n]+'</svg>'}
+const key='sf.sale.helpdesk.v1', api=false
+let memory={}
+function local(k,v){try{if(v!==undefined)localStorage.setItem(key+k,v);return localStorage.getItem(key+k)}catch{if(v!==undefined)memory[k]=v;return memory[k]}}
+let hi=local('hi')==='1', db, active=local('ticket')||'', selected='', filter='all', category='all', search='', detail=false, busy=false, timer, notice='', admin=false
+const t=(en,hn)=>hi&&!admin?hn:en
+const batchNames=['11 Science','11 Commerce','12 Science','12 Commerce']
+function batch(v,h=hi&&!admin){return h?'कक्षा '+v.replace('Science','विज्ञान').replace('Commerce','कॉमर्स'):'Class '+v}
+const problems=()=>[t('Wrong batch','गलत बैच'),t('Batch missing','बैच नहीं दिख रहा'),t('Login issue','लॉगिन की समस्या')]
+const states=()=>[t('New','नया'),t('In progress','काम जारी है'),t('Waiting on student','जवाब चाहिए'),t('Resolved','हल हो गया')]
+const status=x=>'<span class="status s'+x.status+'">'+states()[x.status]+'</span>'
+const issueIcon=(i,size=21)=>'<span class="ico c'+i+'">'+icon(['switch','book','lock'][i],size)+'</span>'
+const age=(ms)=>{let m=Math.max(0,Math.floor(ms/60000));return m<1?t('under 1m','एक मिनट से कम'):m<60?m+t('m',' मिनट'):Math.floor(m/60)+t('h ',' घंटे ')+(m%60)+t('m',' मिनट')}
+const time=ms=>new Date(ms).toLocaleString(hi&&!admin?'hi-IN':'en-IN',{hour:'numeric',minute:'2-digit',day:'numeric',month:'short'})
+const uid=()=>Math.random().toString(36).slice(2,8).toUpperCase()
+const fresh=()=>({kind:0,order:'DEMO-'+uid(),from:'',to:'',note:''})
+let draft=fresh(), reply='', studentText=''
+function find(id,d=db){return d.tickets.find(x=>x.id===id)}
+function answer(x,kind){
+ const hn=x.hi, b=batch(x.to,hn)
+ if(kind==='ask')return hn?'कृपया पुष्टि करें कि आपने सही डेमो ऑर्डर चुना है। कोई निजी जानकारी न भेजें।':'Please confirm you selected the correct demo order. Please leave out any personal information.'
+ if(kind==='review')return hn?'आपके अनुरोध का नंबर '+x.id+' है। हम जाँच कर रहे हैं। अपडेट इसी पेज पर मिलेगा।':'We’re checking your request '+x.id+'. We’ll post the next update here.'
+ return hn?['आपका डेमो बैच अब '+b+' है। नीचे बैच जाँचें और हमें बताएं कि सब ठीक है या नहीं।',b+' का डेमो एक्सेस बहाल कर दिया गया है। नीचे जाँचें और पुष्टि करें।','डेमो लॉगिन चालू है। डेमो एक्सेस में स्थिति जाँचें और पुष्टि करें।'][x.kind]:['We switched your demo batch to '+b+'. Please confirm that you see the right batch under Demo access.','We restored demo access to '+b+'. Please check the batch below and confirm.','Demo login is enabled again. Please check the login status under Demo access.'][x.kind]
+}
+function seed(){
+ const tickets=[[1,0,4],[0,0,12],[2,1,26],[0,1,108],[1,2,42],[0,0,132],[0,3,95],[2,3,138],[0,3,182],[1,3,211],[0,3,235]].map(([kind,status,m],i)=>{
+ const created=Date.now()-m*60000, x={id:'SF-'+(2048-i),order:'DEMO-'+(530482+i),kind,status,created,hi:i%3===1,from:kind===0?batchNames[(i+1)%4]:'',to:kind!==2?batchNames[i%4]:'',note:['My payment went through but the batch is missing.','मुझे 11वीं कॉमर्स चाहिए था।','I can’t log in after the sale.','I chose the wrong class. Can you switch it?','मेरे कोर्स में बैच नहीं दिख रहा।','I needed Commerce instead of Science.'][i]||'',messages:[],owner:status?'Support':'',changed:created,version:0}
+ if(status){x.changed=created+60000*(status===3?(i===8?127:54):10);x.messages.push({by:'staff',body:answer(x,status===3?'done':status===2?'ask':'review'),at:x.changed})}
+ if(status===3){x.resolved=x.changed;x.access=true}
+ return x
+ })
+ return {rev:0,epoch:uid(),tickets}
+}
+async function remote(method='GET',d){
+ const r=await fetch('/state',{method,headers:{'Content-Type':'application/json'},body:d?JSON.stringify(d):undefined,cache:'no-store',signal:AbortSignal.timeout(4500)})
+ if(!r.ok&&r.status!==409)throw Error()
+ return [await r.json(),r.ok]
+}
+async function read(){
+ if(api){let [d]=await remote();if(!d)[d]=await remote('POST',seed());return d}
+ let d=JSON.parse(local('data')||'null')
+ if(!d){d=seed();local('data',JSON.stringify(d))}
+ return d
+}
+async function change(fn,done){
+ if(busy)return
+ busy=true
+ try{
+  const next=structuredClone(db)
+  if(fn(next)===false)return
+  next.rev++
+  if(api){
+   const [newData,ok]=await remote('POST',next)
+   db=newData
+   if(!ok){render();toast('Another update arrived. Review and try again.');return}
+  }else{
+   const current=await read()
+   if(current.rev!==db.rev||current.epoch!==db.epoch){db=current;render();toast(t('Tickets changed. Please try again.','टिकट अपडेट हुआ है। फिर कोशिश करें।'));return}
+   local('data',JSON.stringify(next));db=next
+  }
+  done()
+ }catch(e){console.error(e);toast(t('Couldn’t save. Check the local demo server and retry.','सेव नहीं हुआ। फिर कोशिश करें।'))}
+ finally{busy=false}
+}
+function toast(msg){clearTimeout(timer);$('#toast').textContent=msg;$('#toast').hidden=false;timer=setTimeout(()=>$('#toast').hidden=true,3800)}
+function track(id){active=id;local('ticket',id);studentText='';notice='';render();window.scrollTo(0,0)}
+function render(){
+ admin=location.hash==='#admin'
+ document.documentElement.lang=hi&&!admin?'hi':'en'
+ $('#nav').innerHTML=`<a href="#student" ${admin?'':'aria-current="page"'}>${icon('student')}${t('Student','विद्यार्थी')}</a><a href="#admin" ${admin?'aria-current="page"':''}>${icon('admin')}${t('Admin','एडमिन')}</a>`
+ $('#tools').innerHTML=`<span class="demo">Demo</span>${admin?'<button class="plain" data-a="reset" aria-label="Reset demo" title="Reset demo">'+icon('reset')+'</button>':'<button class="plain lang" data-a="lang">'+icon('globe')+t('हिन्दी','English')+'</button>'}`
+ $('main').className=admin?'staff':'student'
+ $('main').innerHTML=admin?inbox():find(active)?receipt(find(active)):home()
+ if(admin){
+  const thread=$('#panel .thread'), item=$('.item[aria-pressed=true]')
+  if(thread)thread.scrollTop=thread.scrollHeight
+  if(innerWidth>800&&item){
+   const area=$('.list'), bottom=item.getBoundingClientRect().bottom-area.getBoundingClientRect().bottom
+   if(bottom>0)area.scrollTop+=bottom
+  }
+ }
+ $('footer').innerHTML=t('Independent demo by Madhav. Tickets stay in this browser. All orders and account changes are simulated.','माधव का स्वतंत्र डेमो। टिकट इसी ब्राउज़र में रहते हैं। सभी ऑर्डर और बदलाव काल्पनिक हैं।')
+}
+function options(current){return '<option value="">'+t('Select batch','बैच चुनें')+'</option>'+batchNames.map(v=>'<option value="'+v+'" '+(v===current?'selected':'')+'>'+batch(v)+'</option>').join('')}
+function home(){
+ const k=draft.kind,last=find(local('last'))
+ return `<div class="hero"><div><div class="sale">${icon('ticket',17)}${t('₹99 sale • 3 January','₹99 सेल • 3 जनवरी')}</div><h1>${t('Student Help Desk','विद्यार्थी सहायता केंद्र')}</h1>
+ <p>${t('Get help with a purchase, batch or login.','बैच, भुगतान या लॉगिन की समस्या यहाँ बताएं।')}</p><button class="tracklink" data-a="lookup">${icon('search',15)}${t('Track a ticket','टिकट देखें')}</button></div>${$('#art').innerHTML}</div>
+ <div class="columns">
+ <form id="request" class="paper">
+ <div class="row"><h2>${t('What went wrong?','क्या समस्या है?')}</h2><button type="button" class="sample" data-a="sample">${icon('spark',16)}${t('Fill example','उदाहरण भरें')}</button></div>
+ <p class="muted">${t('Try “Fill example”, submit a ticket, then open Admin in this browser. Use fictional details only.','“उदाहरण भरें” से टिकट भेजें और इसी ब्राउज़र में एडमिन खोलें। सिर्फ़ काल्पनिक जानकारी भरें।')}</p>
+ <div class="choices">${problems().map((v,i)=>`<button type="button" class="choice" data-a="issue" data-i="${i}" aria-pressed="${i===k}">${issueIcon(i,24)}<b>${v}</b><span class="radio"></span></button>`).join('')}</div>
+ ${k===0?`<div class="pair"><label>${t('Batch you bought','खरीदा गया बैच')}<select name="from" required>${options(draft.from)}</select></label><label>${t('Batch you wanted','सही बैच')}<select name="to" required>${options(draft.to)}</select></label></div>`:k===1?`<label>${t('Which batch is missing?','कौन सा बैच नहीं दिख रहा?')}<select name="to" required>${options(draft.to)}</select></label>`:''}
+ <label class="ref">${t('Demo order ID','डेमो ऑर्डर आईडी')}<span class="field"><input name="order" required pattern="DEMO-[a-zA-Z0-9]{6}" title="DEMO-ABC123" maxlength="11" autocomplete="off" value="${esc(draft.order)}"><button type="button" data-a="newid" aria-label="${t('Generate demo ID','नई डेमो आईडी')}" title="Generate demo ID">${icon('reset',17)}</button></span></label>
+ <label>${t('Add a message','संदेश लिखें')} <span class="subtle">${t('(optional)','(वैकल्पिक)')}</span><textarea name="note" maxlength="400" rows="2" placeholder="${t('Tell us what happened…','समस्या के बारे में लिखें…')}">${esc(draft.note)}</textarea></label>
+ <div class="sendrow"><span>${icon('globe',16)}${t('Reply in English','जवाब हिन्दी में')}</span><button class="primary">${t('Submit ticket','टिकट भेजें')}${icon('arrow')}</button></div>
+ </form><aside>
+ <form class="paper tracker" id="lookup"><h2>${icon('search',22)}${t('Track a ticket','टिकट देखें')}</h2><p>${t('Enter your ticket number to see replies and updates.','जवाब और अपडेट के लिए टिकट नंबर डालें।')}</p><input required aria-label="${t('Ticket number','टिकट नंबर')}" name="code" maxlength="16" placeholder="${t('e.g. SF-2048','जैसे SF-2048')}" autocomplete="off"><button class="dark">${t('Track ticket','टिकट देखें')}${icon('arrow')}</button>
+ ${last?`<button type="button" class="recent" data-a="recent">${last.id} ${status(last)}</button>`:''}</form>
+ <div class="privacy">${icon('shield',23)}<div><h3>${t('Keep your details safe','अपनी जानकारी सुरक्षित रखें')}</h3><p>${t('Use the sample order ID. Never share your phone number, OTP, password or payment details.','सिर्फ डेमो आईडी इस्तेमाल करें। फोन नंबर, OTP, पासवर्ड या भुगतान की जानकारी न दें।')}</p></div></div>
+ </aside></div>`
+}
+
+function summary(x){
+ return `<div class="summary">${issueIcon(x.kind)}<div><b>${problems()[x.kind]}</b><small>${esc(x.order)}</small></div></div>
+ ${x.to?`<div class="batches">${x.from?`<div><small>${t('Purchased','खरीदा गया')}</small><b>${batch(x.from)}</b></div>${icon('arrow')}`:''}<div><small>${t('Requested','अनुरोध')}</small><b>${batch(x.to)}</b></div></div>`:''}`
+}
+function thread(x){
+ return '<div class="thread">'+[{by:'student',at:x.created,body:x.note||t('Ticket submitted','टिकट भेजा गया')},...x.messages].map(m=>`<div class="message ${m.by}"><small>${m.by==='staff'?t('Support team','सहायता टीम'):t('Student','विद्यार्थी')} · ${time(m.at)}</small><p>${esc(m.body)}</p></div>`).join('')+'</div>'
+}
+function receipt(x){
+ return `<button class="plain back" data-a="home">${icon('back')}${t('Help desk','सहायता केंद्र')}</button>
+ <div class="columns"><div class="paper">
+ <div class="row"><h2 class="number">${x.id}<button class="plain" data-a="copy" aria-label="Copy">${icon('copy')}</button></h2>${status(x)}</div>
+ <p class="muted">${t('Save this number to track replies here.','जवाब देखने के लिए यह नंबर रख लें।')}</p>
+ <button class="outline" style="margin-top:12px" data-a="preview">${icon('admin',16)}${t('Open this ticket in Admin','यह टिकट एडमिन में देखें')}</button>
+ ${notice?`<div role="status" class="notice">${notice}</div>`:''}
+ ${thread(x)}
+ ${x.status===3&&!x.confirmed?`<button class="confirm" data-a="confirm">${icon('check')}${t('Yes, it works now','हाँ, अब ठीक है')}</button>`:''}
+ ${x.confirmed?`<div class="notice">${t('You confirmed the fix. Thank you!','आपने पुष्टि कर दी है। धन्यवाद!')}</div>`:''}
+ <form id="studentReply"><label>${x.status===3?t('Still having trouble?','समस्या अभी भी है?'):t('Reply to support','जवाब दें')}<textarea name="text" required maxlength="400" rows="2" placeholder="${t('Leave out personal details.','निजी जानकारी न लिखें।')}">${esc(studentText)}</textarea></label>
+ <button class="dark">${t(x.status===3?'Reopen ticket':'Send reply',x.status===3?'टिकट फिर से खोलें':'जवाब भेजें')}${icon('send')}</button></form>
+ </div><aside><div class="paper">${summary(x)}
+ ${x.access?`<div class="access">${icon('check')}<div>${t('Demo access','डेमो एक्सेस')}<b>${x.to?batch(x.to):t('Login enabled','लॉगिन चालू है')}</b></div></div>`:''}
+ <p class="muted">${t(['Your ticket is in the queue. Check this page for replies.','Support is reviewing your ticket.','The team needs your reply to continue.','Check your demo access and confirm the fix.'][x.status],['टिकट मिल गया है। जवाब इसी पेज पर आएगा।','टीम जाँच कर रही है।','टीम को आपके जवाब का इंतज़ार है।','डेमो एक्सेस जाँचें और पुष्टि करें।'][x.status])}</p></div></aside></div>`
+}
+function visible(){
+ return db.tickets.filter(x=>(filter==='all'||(filter==='late'?late(x):x.status===+filter))&&(category==='all'||x.kind===+category)&&[x.id,x.order,x.from,x.to,x.note].join(' ').toLowerCase().includes(search.trim().toLowerCase()))
+}
+function tabs(){
+ return ['All tickets',...states()].map((s,i)=>{const v=i?String(i-1):'all';return `<button data-a="filter" data-i="${v}" aria-pressed="${v===filter}">${s} <span>${db.tickets.filter(x=>!i||x.status===i-1).length}</span></button>`}).join('')
+}
+const late=x=>x.kind===0&&x.status!==3&&Date.now()-x.created>=7200000
+function list(){
+ const show=visible()
+ if(!show.some(x=>x.id===selected)){selected=show[0]?.id||'';reply='';detail=false}
+ return show.map(x=>`<button data-a="select" data-i="${x.id}" class="item" aria-pressed="${x.id===selected}">
+ <div class="row"><small>${x.id} · ${x.hi?'हिन्दी':'English'}</small><small class="${late(x)?'late':''}">${late(x)?'Over 2h · ':''}${age((x.resolved||Date.now())-x.created)}</small></div>
+ <b>${problems()[x.kind]}</b><div class="desc">${x.from?batch(x.from)+' → ':''}${x.to?batch(x.to):esc(x.note)||x.order}</div>
+ <div class="row">${status(x)}<small>${x.owner||'Unassigned'}</small></div></button>`).join('')||'<p class="empty">No matching tickets. Try another filter.</p>'
+}
+function lateText(){
+ const count=db.tickets.filter(late).length
+ return count+' batch switch'+(count===1?'':'es')+' past 2h'
+}
+function tick(){
+ if(!admin||!$('.lateLink')||$('#modal').open)return
+ $('.lateLink').textContent=lateText()
+ for(const node of document.querySelectorAll('.item')){
+  const x=find(node.dataset.i),ageNode=node.querySelector('.row small:last-child')
+  ageNode.classList.toggle('late',late(x))
+  ageNode.textContent=(late(x)?'Over 2h · ':'')+age((x.resolved||Date.now())-x.created)
+ }
+ const x=find(selected)
+ if(x&&!x.resolved&&$('#elapsed'))$('#elapsed').textContent='Open for '+age(Date.now()-x.created)
+}
+function inbox(){
+ const open=db.tickets.filter(x=>x.status!==3), rows=list()
+ return `<div class="row adminhead"><div><h1>Sale inbox</h1><p>₹99 sale on 3 January <span>•</span> ${open.length} open <span>•</span> <button class="lateLink" data-a="overdue" aria-pressed="${filter==='late'}">${lateText()}</button></p></div><button class="outline" data-a="stats">${icon('chart')}Pilot metrics</button></div>
+ <div class="paper work ${detail?'detail':''}"><div class="tabs">${tabs()}</div><div class="panels">
+ <div class="left"><div class="filters"><div class="search">${icon('search',17)}<input id="search" aria-label="Search tickets" placeholder="Ticket or order ID" value="${esc(search)}"></div>
+ <select id="category" aria-label="Issue type"><option value="all">All issues</option>${problems().map((v,i)=>`<option value="${i}" ${+category===i?'selected':''}>${v}</option>`).join('')}</select></div>
+ <div class="list">${rows}</div></div>
+ <div id="panel">${panel()}</div></div></div>`
+}
+function panel(){
+ const x=find(selected)
+ if(!x)return '<div class="empty">Choose a ticket to see its conversation.</div>'
+ return `<button class="plain mobile" data-a="list">${icon('back')}Back to inbox</button>
+ <div class="row"><h2>${x.id} ${status(x)}</h2>${x.status!==3&&x.owner!=='You'?'<button class="outline take" data-a="claim">'+icon('user',15)+'Assign to me</button>':'<span class="muted">'+x.owner+'</span>'}</div>
+ <div class="metadata">${icon('clock',15)}<span id="elapsed">${x.resolved?'Resolved in '+age(x.resolved-x.created):'Open for '+age(Date.now()-x.created)}</span> · ${x.hi?'Hindi':'English'} ${x.confirmed?' · Confirmed by student':''}</div>
+ ${summary(x)}${thread(x)}
+ ${x.status!==3?`<form id="answer"><div class="row"><h3>Reply in ${x.hi?'Hindi':'English'}</h3><select id="template" aria-label="Quick replies"><option value="">Quick replies</option><option value="review">Reviewing request</option><option value="ask">Confirm order</option></select></div>
+ <textarea name="text" rows="2" maxlength="600" required placeholder="Write a reply…">${esc(reply)}</textarea>
+ <div class="row actions"><select name="state" aria-label="Status after reply"><option value="1">In progress</option><option value="2">Waiting on student</option></select><button class="dark">Send reply ${icon('send',16)}</button></div></form>
+ <button class="primary resolve" data-a="resolve">${icon('check')}${['Switch batch','Restore access','Enable login'][x.kind]} &amp; resolve</button>
+ <small class="simulation">Demo only. You’ll review the change and message before sending.</small>`:`<div class="access">${icon('check')} Demo access updated • ${x.to?batch(x.to):'Login enabled'}</div>`}`
+}
+function showModal(title,body){
+ const el=$('#modal')
+ el.innerHTML=`<div class="row"><h2>${title}</h2><button class="plain" data-a="close" aria-label="Close">${icon('close')}</button></div>${body}`
+ el.showModal()
+}
+function stats(){
+ const a=db.tickets, batchIssues=a.filter(x=>x.kind===0),due=batchIssues.filter(x=>x.resolved||late(x)),onTime=due.filter(x=>x.resolved&&x.resolved-x.created<=7200000).length,follow=a.filter(x=>x.messages.some(m=>m.by==='student'&&!m.requested)).length,confirmed=a.filter(x=>x.confirmed).length
+ const mismatch=batchIssues.filter(x=>x.from.split(' ')[0]!==x.to.split(' ')[0]).length
+ const stream=batchIssues.filter(x=>x.from.split(' ')[1]!==x.to.split(' ')[1]).length
+ const metric=(name,n,d,explain)=>`<div class="metric"><div class="row"><b>${name}</b><strong>${d?Math.round(n/d*100)+'%':'—'}</strong></div><progress max="${d||1}" value="${n}"></progress><p>${n} of ${d}. ${explain}</p></div>`
+ showModal('Pilot metrics',`<p>Simulated tickets only. Targets come from the proposal.</p>`+
+ metric('Batch switches within 2 hours',onTime,due.length,'Includes resolved and overdue wrong-batch tickets. Target ≥90%.')+
+ metric('Student follow-ups',follow,a.length,'Tickets with an extra message outside the waiting-on-student stage. Proxy for repeat contact. Target under 10%.')+
+ metric('Fix confirmed by student',confirmed,a.filter(x=>x.resolved).length,'Share of resolved tickets students have marked as working.')+
+ '<div class="metric"><h3>Where batch choices went wrong</h3><p>Of '+batchIssues.length+' switch requests, '+mismatch+' changed class and '+stream+' changed stream. A request can change both.</p></div>'+
+ '<h3>Requests by issue</h3>'+problems().map((p,i)=>'<div class="row count">'+p+'<b>'+a.filter(x=>x.kind===i).length+'</b></div>').join(''))
+}
+
+function update(id,fn,msg=''){
+ const previous=find(id)
+ change(d=>{
+  const x=find(id,d)
+  if(!x||previous.version!==x.version)return false
+  fn(x);x.version++;x.changed=Date.now()
+ },()=>{
+  if($('#modal').open)$('#modal').close()
+  notice='';reply=studentText=''
+  if(admin&&filter!=='all'&&+filter!==find(id).status)filter='all'
+  render()
+  if(msg)toast(msg)
+ })
+}
+function refreshQueue(){
+ $('.list').innerHTML=list()
+ $('#panel').innerHTML=panel()
+}
+document.addEventListener('input',e=>{
+ const el=e.target
+ if(el.form?.id==='request'){el.setCustomValidity('');draft[el.name]=el.value;if(el.name==='from')el.form.elements.to?.setCustomValidity('')}
+ if(el.id==='search'){search=el.value;refreshQueue()}
+ if(el.form?.id==='answer'&&el.name==='text')reply=el.value
+ if(el.form?.id==='studentReply')studentText=el.value
+ if(el.name==='code')el.setCustomValidity('')
+})
+document.addEventListener('change',e=>{
+ if(e.target.id==='category'){category=e.target.value;refreshQueue()}
+ if(e.target.id==='template'&&e.target.value){reply=answer(find(selected),e.target.value);$('#answer textarea').value=reply;$('#answer [name=state]').value=e.target.value==='ask'?'2':'1';e.target.value=''}
+})
+document.addEventListener('submit',e=>{
+ e.preventDefault()
+ const form=e.target,f=new FormData(form),body=String(f.get('text')||'').trim()
+ if(form.id==='request'){
+  if(draft.kind===0&&draft.from===draft.to){form.elements.to.setCustomValidity(t('Choose a different batch.','दूसरा बैच चुनें।'));form.elements.to.reportValidity();return}
+  const order=draft.order.toUpperCase(),existing=db.tickets.find(x=>x.order===order&&x.status!==3)
+  if(existing){track(existing.id);notice=t('This order already has an open ticket. Add a reply here so the team sees everything together.','इस ऑर्डर पर टिकट पहले से खुला है। इसी पर जवाब दें।');render();return}
+  const now=Date.now(),id='SF-'+(Number(db.tickets[0].id.slice(3))+1)
+  const item={...draft,from:draft.kind===0?draft.from:'',to:draft.kind===2?'':draft.to,note:draft.note.trim(),id,order,hi,created:now,changed:now,status:0,owner:'',version:0,messages:[]}
+  change(d=>d.tickets.unshift(item),()=>{draft=fresh();selected=id;search='';filter=category='all';local('last',id);track(id);toast(t('Ticket submitted','टिकट भेजा गया'))})
+ }else if(form.id==='lookup'){
+  const id=String(f.get('code')).trim().toUpperCase().replace(/^#?(?:SF[- ]?)?/,'SF-')
+  if(find(id))track(id)
+  else{form.elements.code.setCustomValidity(t('Ticket not found. Check the number.','टिकट नहीं मिला। नंबर जाँचें।'));form.elements.code.reportValidity()}
+ }else if(!body)toast(t('Write a message first.','पहले संदेश लिखें।'))
+ else if(form.id==='studentReply')update(active,x=>{
+  x.messages.push({by:'student',at:Date.now(),body,requested:x.status===2});x.status=x.owner?1:0;x.confirmed=false;x.resolved=null
+ },t('Reply sent','जवाब भेजा गया'))
+ else if(form.id==='answer')update(selected,x=>{
+  x.messages.push({by:'staff',at:Date.now(),body});x.status=Number(f.get('state'));x.owner='You'
+ },'Reply sent')
+ else if(form.id==='finish')update(selected,x=>{
+  x.messages.push({by:'staff',at:Date.now(),body});x.status=3;x.resolved=Date.now();x.owner='You';x.access=true
+ },selected+' resolved • Demo access updated')
+})
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-a]')
+ if(!el||busy)return
+ const i=el.dataset.i
+ switch(el.dataset.a){
+ case 'lookup':$('#lookup input').focus();$('#lookup').scrollIntoView({block:'center'});break
+ case 'lang':hi=!hi;local('hi',hi?'1':'0');render();break
+ case 'issue':draft.kind=+i;render();$('.choice[aria-pressed=true]').focus({preventScroll:true});break
+ case 'newid':draft.order=fresh().order;$('#request [name=order]').value=draft.order;break
+ case 'sample':
+  draft={...fresh(),kind:draft.kind,from:'12 Commerce',to:'11 Science',note:[t('I bought Class 12 Commerce by mistake. Please switch me to Class 11 Science.','मैंने गलती से 12वीं कॉमर्स खरीदा है। कृपया मुझे 11वीं विज्ञान में बदल दें।'),t('I paid ₹99 but my batch is missing.','₹99 का भुगतान हो गया लेकिन बैच नहीं दिख रहा।'),t('I can’t sign in after buying my batch.','बैच खरीदने के बाद लॉगिन नहीं हो रहा।')][draft.kind]};render();$('.sendrow').scrollIntoView({block:'nearest'});break
+ case 'home':track('');break
+ case 'preview':selected=active;reply=search='';filter=category='all';location.hash='admin';break
+ case 'recent':track(local('last'));break
+ case 'copy':try{await navigator.clipboard.writeText(active);toast(t('Ticket number copied','टिकट नंबर कॉपी हो गया'))}catch{toast(active)}break
+ case 'confirm':update(active,x=>x.confirmed=true);break
+ case 'select':selected=i;reply='';detail=true;render();if(innerWidth<801)$('.work').scrollIntoView();break
+ case 'overdue':filter=filter==='late'?'all':'late';detail=false;category='all';search='';render();break
+ case 'filter':filter=i;detail=false;render();break
+ case 'list':detail=false;render();break
+ case 'claim':update(selected,x=>{x.owner='You';x.status=1},'Assigned to you');break
+ case 'stats':stats();break
+ case 'reset':showModal('Reset the demo?','<p>This removes all changes and restores the original sample tickets on this demo.</p><button class="dark" data-a="erase">Reset demo</button>');break
+ case 'erase':change(d=>{const rev=d.rev;Object.assign(d,seed(),{rev})},()=>{$('#modal').close();selected=active=reply=studentText=search=notice='';filter=category='all';draft=fresh();detail=false;local('ticket','');local('last','');render();toast('Demo reset')});break
+ case 'close':$('#modal').close();break
+ case 'resolve':{
+  const x=find(selected)
+  showModal('Resolve '+x.id+'?',`<p>This updates a simulated account only. No real order or app access will change.</p>${summary(x)}
+  <form id="finish"><label>Message to student<textarea required name="text" maxlength="600" rows="4">${esc(answer(x,'done'))}</textarea></label><button class="primary">Confirm &amp; send ${icon('send')}</button></form>`);break}
+ }
+})
+window.addEventListener('hashchange',()=>{$('#modal').close();detail=location.hash==='#admin'&&!!active&&active===selected;render();window.scrollTo(0,0)})
+async function sync(){
+ if(busy||!db||$('#modal').open)return
+ const old=db
+ try{
+  const next=await read()
+  if(busy||db!==old||$('#modal').open||next.rev===db.rev&&next.epoch===db.epoch)return
+  const reset=next.epoch!==db.epoch,prev=find(admin?selected:active)
+  db=next
+  if(reset){selected=active=reply=studentText=search=notice='';filter=category='all';local('ticket','');local('last','');render();return}
+  if(admin){
+   const state=$('#answer [name=state]')?.value
+   const focus=document.activeElement, field=focus?.id==='search'?'#search':focus?.tagName==='TEXTAREA'?'#answer textarea':null
+   const pos=field?focus.selectionStart:0
+   render()
+   if(state&&$('#answer [name=state]'))$('#answer [name=state]').value=state
+   if(field&&$(field)){$(field).focus({preventScroll:true});$(field).setSelectionRange(pos,pos)}
+  }else if(prev&&find(active)?.version!==prev.version){
+   const focused=document.activeElement?.tagName==='TEXTAREA'
+   notice='';render();if(focused)$('#studentReply textarea').focus({preventScroll:true});toast(t('Ticket updated','टिकट अपडेट हुआ'))
+  }
+ }catch{}
+}
+async function init(){
+ try{db=await read();render();window.addEventListener('storage',sync);setInterval(sync,2000);setInterval(tick,15000)}
+ catch(e){console.error(e);$('main').innerHTML='<p>Could not load the demo. Restart the server and refresh, or open the standalone HTML file.</p>'}
+}
+init()
+
+</script>
+</body></html>
