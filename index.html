@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="author" content="Saumit Kapoor">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Try both sides of a ₹99 sale support request. An independent demo with sample tickets stored in your browser.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
@@ -382,7 +383,7 @@ function render(){
    if(bottom>0)area.scrollTop+=bottom
   }
  }
- $('footer').innerHTML=t('Independent demo by Madhav. Tickets stay in this browser. All orders and account changes are simulated.','माधव का स्वतंत्र डेमो। टिकट इसी ब्राउज़र में रहते हैं। सभी ऑर्डर और बदलाव काल्पनिक हैं।')
+ $('footer').innerHTML=t('Independent demo by Saumit Kapoor. Tickets stay in this browser. All orders and account changes are simulated.','Saumit Kapoor का स्वतंत्र डेमो। टिकट इसी ब्राउज़र में रहते हैं। सभी ऑर्डर और बदलाव काल्पनिक हैं।')
 }
 function options(current){return '<option value="">'+t('Select batch','बैच चुनें')+'</option>'+batchNames.map(v=>'<option value="'+v+'" '+(v===current?'selected':'')+'>'+batch(v)+'</option>').join('')}
 function home(){
