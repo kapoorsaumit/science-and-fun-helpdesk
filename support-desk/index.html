@@ -102,6 +102,7 @@ footer{padding:7px 24px;border-top:1px solid var(--line);background:#fff;color:v
 .case{max-width:880px;margin:auto;padding:25px 34px 48px}.casehead,.identity,.next,.evidence,.replyHead{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.casehead h2{font-size:26px}.casehead .quiet{margin-left:auto}.identity{color:#565656;font-size:15px;justify-content:space-between}.identity button{overflow-wrap:anywhere;max-width:100%}.swap{margin:12px 0}.swap div{padding:9px 14px;min-width:0;overflow-wrap:anywhere}.case .swap strong{font-size:18px}.next,.replyHead,.evidence{justify-content:space-between}.next{padding:12px 16px;margin:12px 0 4px;border-radius:10px}.next p{font-size:17px}.next .btns{margin:0}.ev{font-size:15px;max-width:100%}.evidence{gap:2px}.case section{padding:15px 0}.case h3{font-size:18px}.case .msg{padding:7px 0;max-width:none}.case .msg p{font-size:16px}.msg small,small{font-size:14px;color:#666}.row{padding:17px 19px;gap:7px}.row b,.row span,.identity,.review,#draft,.record{overflow-wrap:anywhere}.row b{font-size:16px}.review,.record{padding:12px;background:#fffbd8;border-radius:9px;margin:12px 0}.review{font-size:18px;font-weight:600}.replyHead{margin-bottom:10px}.replyHead .tabs button{padding:3px 10px;min-height:30px;font-size:14px}.case textarea{padding:10px 12px;min-height:75px}.btns{margin-top:10px}dialog .btns{margin-bottom:10px}dialog{max-height:90dvh}dialog h2{margin-bottom:8px}.contactFields{margin:0}.grid label{min-width:0}.inline input{min-width:0}.row{grid-template-columns:minmax(0,1fr) auto}#banner{padding:4px 20px;font-size:14px}#banner button:first-of-type{margin-left:auto}footer{font-size:13px;padding:5px 16px}.case .btns{gap:8px}button{white-space:normal}.case .plain{font-size:15px}.thread .inline button{white-space:nowrap}.case .solid,.case .outline{padding:7px 13px;min-height:38px}.casehead .quiet{font-size:14px}#draft{white-space:pre-wrap}.case .ev{flex:1;min-width:165px}
 @media(max-width:860px){.case{padding:8px 16px 42px}.casehead{gap:6px}.casehead h2{font-size:21px}.swap{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}.swap svg{transform:none}.case .swap strong,.swap strong{font-size:15px;line-height:1.22}.swap div{padding:9px}.swap span{font-size:13px}.case .next{gap:8px;padding:10px}.next p{font-size:15px}.identity{gap:6px;font-size:14px}.case .ev{font-size:14px}.btns{gap:6px}.btns button{font-size:15px}.case .btns button{padding:6px 9px}.row{padding:13px 16px}#banner{padding:3px 15px;gap:12px}header{padding:7px 14px}nav a{padding:6px 10px}footer{font-size:12px}.case .inline input{font-size:16px}.replyHead{gap:4px}.case .btns .plain{padding:3px}.case .outline{font-size:15px}.casehead .quiet{font-size:13px}.case .back{padding:3px 0;min-height:28px}.case .msg p{line-height:1.35}}
 
+.demoPage{max-width:960px;padding-top:28px}.rowtop,.statline,.legend,.legend span,.progress{display:flex;align-items:center}.rowtop,.statline{justify-content:space-between;gap:12px;flex-wrap:wrap}.rowtop .tabs{width:290px}.progress{height:19px;border-radius:6px;overflow:hidden;margin:16px 0;gap:2px}.progress span{height:100%}.legend{gap:10px 25px;flex-wrap:wrap}.legend span{gap:7px}.legend i{width:11px;height:11px;border-radius:3px}.metricgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.statline{padding:11px 0;border-top:1px solid var(--line)}.statline b{font-size:19px}.metricgrid .quiet,.metricgrid a{display:block;margin-top:10px}.searchrow{margin:24px 0 14px}.searchrow input{max-width:290px}.reg{display:grid;grid-template-columns:1fr 1.55fr 1fr;align-items:center;width:100%;gap:10px;text-align:left;padding:13px 6px;border-top:1px solid var(--line);overflow-wrap:anywhere}.reg small{display:block;font-weight:400}.reg>*:last-child{text-align:right}button.reg:hover{background:#fffbd8}.demoPage .panel{margin-top:16px}.demoPage .panel h2{margin-bottom:6px}.demoPage h1{margin:0}.rowtop .tabs button{white-space:nowrap}@media(max-width:760px){.metricgrid{display:block}.rowtop .tabs,.searchrow input{width:100%;max-width:none}.legend{font-size:14px;gap:10px}.reg{font-size:14px;padding:11px 0;gap:6px}.reg small{font-size:12px}.demoPage{padding-top:16px}.demoPage>.quiet{margin-top:9px}.demoPage .panel{padding:14px}.rowtop{gap:6px}}
 </style>
 </head>
 <body>
@@ -452,8 +453,78 @@ function notify(channel){
  if(channel==='email')location.href=u;else window.open(u,'_blank','noopener,noreferrer')
 }
 
+function seedHistory(){
+ if(!practice()||db.hasPracticeHistory)return
+ const samples=[
+ [8,'wrong_batch',9,45],[12,'login',14,29],[19,'pdf',8,57],[25,'paid_no_access',6,39],
+ [33,'wrong_batch',16,83],[46,'playback',17,70],[58,'login',8,24],[72,'wrong_batch',12,101],
+ [86,'paid_no_access',9,36],[101,'pdf',24,68],[121,'playback',18,99],[146,'wrong_batch',8,71],
+ [195,'pdf',12,42],[236,'wrong_batch',18,137],[325,'login',11,28],[482,'paid_no_access',16,67],
+ [619,'playback',7,39],[824,'wrong_batch',22,89],[915,'login',19,71],[1080,'pdf',9,41]]
+ const stories={
+ wrong_batch:['I picked Commerce by mistake. Please switch me to Science.','Your Science batch is ready. Please open a class.','Science is showing now.'],
+ login:['I cannot sign in with the OTP.','Try the new code now.','I’m signed in.'],
+ pdf:['The chapter notes will not open.','Please try the updated PDF.','The file opens now.'],
+ paid_no_access:['I paid but my batch is missing.','Access has been restored. Please check.','I can see my lessons.'],
+ playback:['My recording keeps buffering.','Please retry the recording.','It plays correctly now.']}
+ const now=Date.now()
+ samples.forEach(([hours,category,reply,fix],i)=>{
+ const account='DEMO-'+(700+i),order='REF-'+(4900+i),receivedAt=now-hours*D.HOUR
+ const batch=category==='wrong_batch',wants='Class 12 Science',has=batch?'Class 12 Commerce':wants
+ const [text,update,answer]=stories[category]
+ const c=D.addCase([],{account,order,text,receivedAt,category,has:batch?has:'',wants:batch?wants:''},now).cases[0]
+ const firstReplyAt=receivedAt+reply*D.MIN,fixedAt=receivedAt+fix*D.MIN,confirmedAt=fixedAt+(8+i%6*5)*D.MIN
+ const event=(event,at,batch='')=>db.records.push({event,at,batch,order,account})
+ event('payment',receivedAt-D.HOUR)
+ if(category!=='paid_no_access')event('enrolled',receivedAt-50*D.MIN,has)
+ if(batch||category==='paid_no_access')event('enrolled',fixedAt,wants)
+ event('opened',confirmedAt-D.MIN,wants)
+ c.contacts.push({from:'staff',text:'We’re checking this now.',at:firstReplyAt},{from:'staff',text:update,at:fixedAt},{from:'student',text:answer,at:confirmedAt})
+ db.cases.push({...c,id:'SD-'+(9000+i),owner:'Practice staff',status:'confirmed',switched:batch,firstReplyAt,fixedAt,confirmedAt})
+ })
+ db.hasPracticeHistory=true
+ save(db)
+}
+function demoStats(){
+ const now=Date.now(),rows=db.cases.filter(c=>!+ui.days||c.receivedAt>=now-ui.days*D.DAY)
+ const m=D.metrics(rows,now,0),done=rows.filter(c=>c.status==='confirmed').length
+ const groups=[['Open',m.unresolved-m.fixedNotConfirmed,'#f5da03'],['To confirm',m.fixedNotConfirmed,'#a5a6ad'],['Confirmed',done,'#222']]
+ const t=x=>x.n?dur(x.median):'—'
+ const line=(label,v)=>`<div class="statline"><span>${label}</span><b>${v}</b></div>`
+ return `<div class="scroll"><div class="page demoPage"><div class="rowtop"><h1>Performance</h1><div class="tabs" aria-label="Period">${[[7,'7 days'],[30,'30 days'],[0,'All time']].map(([k,l])=>`<button data-days="${k}" aria-pressed="${+ui.days===k}">${l}</button>`).join('')}</div></div>
+ <p class="quiet">Fictional cases only · Based on date received</p>
+ <section class="panel"><div class="rowtop"><h2>${m.total} cases</h2><b>${m.total?Math.round(done*100/m.total)+'% confirmed':'No cases'}</b></div>
+ <div class="progress">${groups.map(([k,n,color])=>`<span style="width:${100*n/(m.total||1)}%;background:${color}"></span>`).join('')}</div>
+ <div class="legend">${groups.map(([k,n,color])=>`<span><i style="background:${color}"></i>${k} <b>${n}</b></span>`).join('')}</div></section>
+ <div class="metricgrid"><section class="panel"><h2>Response times</h2>${line('Median first reply',t(m.firstReply))}${line('Median to confirmation',t(m.restored))}${line('Batch fixes within 2h',m.batch2h.of?m.batch2h.n+' / '+m.batch2h.of:'—')}<p class="quiet">${m.firstReply.n} logged replies · ${done} confirmed cases. Batch fixes include requests at least 2 hours old.</p></section>
+ <section class="panel"><h2>Needs attention</h2>${line('Unassigned',m.unassigned)}${line('Overdue',m.overdue)}${line('Reopened',m.reopened)}<a href="#records">View all records →</a></section></div></div></div>`
+}
+let recordType='cases',recordQuery=''
+function practiceRows(){
+ const events=recordType==='orders'
+ const rows=(events?db.records:db.cases).filter(x=>D.norm([x.account,x.order,x.id,x.event,x.batch,x.category&&D.CATEGORIES[x.category].label,x.status&&STATUS[x.status]].join(' ')).includes(D.norm(recordQuery))).sort((a,b)=>(b.at||b.receivedAt)-(a.at||a.receivedAt))
+ return rows.map(x=>events?`<div class="reg"><span>${esc(x.order)}<small>${esc(x.account)}</small></span><span>${esc(x.event)}<small>${esc(x.batch)}</small></span><small>${when(x.at)}</small></div>`:`<button class="reg" data-show="${x.id}"><span>${x.id}<small>${esc(x.order||x.account)}</small></span><span>${esc(D.CATEGORIES[x.category].label)}<small>${when(x.receivedAt)}</small></span><span>${esc(STATUS[x.status])} ›</span></button>`).join('')||'<p class="quiet">No matching records</p>'
+}
+function demoRecords(){
+ return `<div class="scroll"><div class="page demoPage"><div class="rowtop"><h1>Records</h1><button class="outline" data-sample="csv">Export practice CSV</button></div><p class="quiet">Fictional cases and order events</p>
+ <div class="rowtop searchrow"><div class="tabs"><button data-sample="cases" aria-pressed="${recordType==='cases'}">Cases (${db.cases.length})</button><button data-sample="orders" aria-pressed="${recordType==='orders'}">Events (${db.records.length})</button></div>
+ <input type="search" aria-label="Search records" placeholder="Search records" id="lookup" value="${esc(recordQuery)}"></div><div id="register">${practiceRows()}</div></div></div>`
+}
+document.addEventListener('input',e=>{if(e.target.id==='lookup'){recordQuery=e.target.value;$('#register').innerHTML=practiceRows()}})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!practice())return
+ if(b.dataset.act==='reset'){recordQuery='';recordType='cases'}
+ if(b.dataset.show){
+ ui.sel=b.dataset.show;ui.open=true;ui.tab=getTab(ui.sel);ui.q=ui.pri=ui.owner='';ui.view='queue';history.replaceState(null,'','#practice');render(false);$('#detail').scrollTop=0;$('#detail').focus()
+ }else if(b.dataset.sample==='csv'){
+ const events=recordType==='orders'
+ download('practice-'+recordType+'.csv',events?[['account','order','event','batch','at'],...db.records.map(x=>[x.account,x.order,x.event,x.batch,new Date(x.at).toISOString()])]:[['case','order','problem','status','received_at'],...db.cases.map(x=>[x.id,x.order,D.CATEGORIES[x.category].label,STATUS[x.status],new Date(x.receivedAt).toISOString()])])
+ }else if(b.dataset.sample){recordType=b.dataset.sample;recordQuery='';render(false)}
+})
+
   function performance() {
-    if (ui.mode === 'practice' || !db.cases.length) return `<div class="scroll"><div class="page"><h1>Performance</h1><p class="lead">${ui.mode === 'practice' ? 'Practice cases are never counted, so there is nothing to measure here.' : 'There is nothing to measure yet. This page fills in once real cases have been added.'}</p></div></div>`;
+    if(practice())return demoStats()
+    if (!db.cases.length) return `<div class="scroll"><div class="page"><h1>Performance</h1><p class="lead">${'There is nothing to measure yet. This page fills in once real cases have been added.'}</p></div></div>`;
     const m = D.metrics(db.cases, Date.now(), +ui.days), of = (n, d) => `${n} of ${d}`, t = x => x.median == null ? 'No data yet' : dur(x.median);
     const row = (a, b, c) => `<tr><td>${a}</td><td>${b}</td><td class="quiet">${c}</td></tr>`;
     return `<div class="scroll"><div class="page"><h1>Performance</h1><p class="lead">${m.total} cases received in this period. ${m.unresolved} are not confirmed by the student yet, and they stay in every count below.</p>
@@ -468,7 +539,7 @@ function notify(channel){
   }
   let report = '';
   function records() {
-    if (ui.mode === 'practice') return `<div class="scroll"><div class="page"><h1>Records</h1><p class="lead">You are using practice cases. Leave practice to import or export real ones.</p></div></div>`;
+    if(practice())return demoRecords()
     return `<div class="scroll"><div class="page"><h1>Records</h1><p class="lead">Files stay in this browser. Nothing is uploaded.</p>${report}
       <div class="panel"><h2>Support cases</h2><p>Columns: account, order, message, received_at, channel, has_batch, wanted_batch. A repeat about the same problem and order joins the first case.</p><div class="btns"><button class="solid" data-pick="cases">Choose cases file</button><button class="plain" data-act="tplCases">Get a blank file</button></div></div>
       <div class="panel"><h2>Order records</h2><p>Columns: account, order, event, batch, at. An event is payment, enrolled, opened or refund. Each import replaces the last one.</p><p class="quiet">${db.importedAt ? `${db.records.length} events, imported ${when(db.importedAt)}.` : 'None imported yet.'}</p><div class="btns"><button class="solid" data-pick="records">Choose order records file</button><button class="plain" data-act="tplRecords">Get a blank file</button></div></div>
@@ -479,10 +550,11 @@ function notify(channel){
     <div class="panel"><h2>What it does not do</h2><p>It does not change accounts, move money or send messages. Staff do that in their own tools and record it here.</p><p style="margin-top:10px">It is a prototype. Cases live in one browser, with no staff logins and no shared storage. Use account codes, never names or phone numbers. A real pilot needs staff logins, secure shared storage, an activity log and rules for deleting student data.</p></div>
     <div class="panel"><h2>Priority</h2><p>Phrase matching suggests urgency. Check the original request before acting.</p></div>
 
-    <div class="panel"><h2>Practice cases</h2><p>Ten made-up messages for training and demonstrations. They are kept apart from real cases and never counted.</p><div class="btns"><button class="outline" data-act="practice">Open practice cases</button></div></div>
+    <div class="panel"><h2>Practice cases</h2><p>Practice metrics use fictional cases only. Exit practice to work with separate local records.</p><div class="btns"><button class="outline" data-act="practice">Open practice cases</button></div></div>
     <p class="quiet" style="margin-top:24px">Made by Saumit Kapoor as an independent proposal. Not made or approved by Science and Fun.</p></div></div>`;
 
   function render(keepScroll = true) {
+    if(practice()&&!db.hasPracticeHistory)seedHistory();
     const old = $('#detail'), oldCase = main.dataset.sel, focus = document.activeElement?.id, top = old?.scrollTop, rtop = $('#rows')?.scrollTop, drafts = {};
     if (oldCase === ui.sel) for (const id of ['heard', 'note']) if ($('#' + id)) drafts[id] = $('#' + id).value;
     main.innerHTML = { queue, performance, records, about }[ui.view](); main.dataset.sel = ui.sel;
@@ -494,7 +566,7 @@ function notify(channel){
     $('#banner').innerHTML = '<span>Practice · Fictional cases</span><button data-act="leave">Exit</button><button data-act="reset">Reset</button>';
   }
   function route() {
-    const h=location.hash.slice(1),mode=h==='practice'||!h?'practice':ui.mode;
+    const raw=location.hash.slice(1),h=raw.replace(/^practice\//,''),mode=raw.startsWith('practice')||!raw?'practice':ui.mode;
     if (mode !== ui.mode) { ui.mode = mode; ui.sel = null; load(); }
     ui.view = ['performance', 'records', 'about'].includes(h) ? h : 'queue'; ui.open = false; render(false);
   }
@@ -579,7 +651,7 @@ function notify(channel){
   const result = (s, bad) => `<div class="panel" role="status"><p class="good">${esc(s)}</p>${bad.length ? `<p class="bad" style="margin-top:8px">${bad.length} rows were left out.</p><ul>${bad.slice(0, 10).map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}</div>`;
   addEventListener('hashchange', route);
   setInterval(() => { if (ui.view === 'queue' && db.cases.length && !document.hidden && $('#rows')) $('#rows').innerHTML = rowsHTML(); }, 60e3);
-  try{if(!location.hash||location.hash==='#practice'||sessionStorage.getItem('snf-preview-mode')==='practice')ui.mode='practice'}catch{ui.mode='practice'} load(); route();
+  try{if(!location.hash||location.hash.startsWith('#practice')||(!sessionStorage.getItem('snf-preview-mode')||sessionStorage.getItem('snf-preview-mode')==='practice'))ui.mode='practice'}catch{ui.mode='practice'} load(); route();
 })();</script>
 </body>
 </html>
